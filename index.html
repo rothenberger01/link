@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff9ea">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Откуда вы пришли?</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff9ea;color:#181615;font:18px Arial,sans-serif;display:grid;place-items:center;min-height:100vh;min-height:100svh;padding:32px 20px}
+main{width:min(100%,440px);min-width:0;text-align:center}
+svg{width:160px;overflow:visible;display:block;margin:0 auto 26px}
+h1{font-size:clamp(32px,8.6vw,46px);letter-spacing:-.055em;line-height:1.02;margin:0 0 32px;outline:none}
+input,button,a{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:0 18px;height:60px;border:2px solid;border-radius:16px;font:inherit;color:inherit;background:white;text-decoration:none}
+button,a{cursor:pointer;background:#ff602f;font-weight:bold;box-shadow:0 4px #181615;margin-top:14px}
+button:active,a:active{transform:translateY(3px);box-shadow:0 1px}
+:focus-visible:not(h1){outline:3px solid #3564ed;outline-offset:3px}
+p{font-size:16px;color:#a42700;margin:14px 0;text-align:left}
+p:empty,[hidden],.happy,.done .normal{display:none}
+.done .happy{display:block}
+span{font-size:25px;font-weight:400}
+@media(prefers-reduced-motion:no-preference){
+.done svg{animation:jump .45s ease-out}
+@keyframes jump{50%{transform:translateY(-20px) rotate(10deg)}}
+}
+</style>
+<main>
+<svg viewBox="0 0 180 132" fill="none" stroke="#181615" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" aria-hidden="true">
+<ellipse cx="90" cy="124" rx="50" ry="5" stroke="none" fill="#e9dec4"/>
+<g transform="rotate(-8 90 65)">
+<path fill="#ff602f" d="M43 109C22 99 16 67 32 45Q45 26 69 25L64 7Q80 7 88 24Q100 4 117 9L108 28C161 33 179 107 122 115Q71 123 43 109Z"/>
+<g class="normal">
+<ellipse cx="73" cy="60" rx="15" ry="21" fill="white"/><ellipse cx="104" cy="60" rx="15" ry="21" fill="white"/>
+<path stroke-width="10" d="M77 64v7m31-7v7"/>
+<path d="M84 92q8-4 16 0M8 43l-6-4m14-6L9 22m166 28-8 4"/>
+</g>
+<g class="happy">
+<path d="M57 64q12-26 24 0m16 0q12-26 24 0"/>
+<path fill="white" d="M68 78h44q-21 47-44 0Z"/>
+<path d="M12 24v22M2 35h20m132-17v22m-10-11h20"/>
+</g></g></svg>
+<form novalidate>
+<h1><label for="url">Вставьте ссылку<br>на пост, откуда<br>вы пришли</label></h1>
+<input type="url" id="url" placeholder="https://www.threads.com/…" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="error" required>
+<p id="error" role="alert"></p>
+<button>Продолжить <span aria-hidden="true">→</span></button>
+</form>
+<section hidden>
+<h1 tabindex="-1">А теперь<br>подпишитесь<br>на меня</h1>
+<a href="https://www.threads.com/@rothenberger.01">Открыть профиль в Threads <span aria-hidden="true">↗</span></a>
+</section>
+</main>
+<script>
+const form=document.querySelector('form'), field=document.querySelector('input')
+const error=document.querySelector('#error'), result=document.querySelector('section')
+function isPost(value){
+  const raw=value.trim()
+  if(!/^(?:https?:\/\/)?(?:www\.)?threads\.(?:net|com)\//i.test(raw)||/[\s\\]/.test(raw))return false
+  try{
+    const url=new URL(/^https?:/i.test(raw)?raw:'https://'+raw)
+    return /^\/(?:@[a-zA-Z0-9_.]{1,30}\/post|t|share\/post)\/[\w-]+\/?$/.test(url.pathname)
+  }catch{return false}
+}
+field.oninput=()=>{error.textContent='';field.removeAttribute('aria-invalid')}
+form.onsubmit=event=>{
+  event.preventDefault()
+  if(!isPost(field.value)){
+    field.setAttribute('aria-invalid','true')
+    error.textContent='Нужна ссылка на публикацию в Threads.'
+    field.focus()
+    return
+  }
+  form.reset()
+  form.hidden=true
+  result.hidden=false
+  document.querySelector('main').classList.add('done')
+  result.querySelector('h1').focus()
+}
+</script>
+</html>
