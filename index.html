@@ -109,14 +109,14 @@ function signal(step, callback) {
   }
 }
 
-const isUser = s => /^[a-z0-9_](?:[a-z0-9._]{0,28}[a-z0-9_])?$/i.test(s) && !s.includes('..')
-function isThreadsPost(value) {
+const postId = 'Dg3NqqtjTJq'
+function isCampaignPost(value) {
   const raw = value.trim()
   if (!/^(?:https?:\/\/)?(?:www\.)?threads\.(?:net|com)\//i.test(raw) || /[\s\\]/.test(raw)) return false
   try {
     const {pathname} = new URL(/^https?:/i.test(raw) ? raw : 'https://' + raw)
-    const match = pathname.match(/^\/(?:@([\w.]+)\/post|t|share\/post)\/[\w-]{1,80}\/?$/)
-    return !!match && (!match[1] || isUser(match[1]))
+    const match = pathname.match(/^\/(?:@rothenberger\.01\/post|t|share\/post)\/([\w-]+)\/?$/i)
+    return match?.[1] === postId
   } catch {return false}
 }
 function show(id, state) {
@@ -131,8 +131,8 @@ field.onkeydown = event => {
 }
 byId('continue').onclick = () => {
   if (entry.hidden) return
-  if (!isThreadsPost(field.value)) {
-    byId('error').textContent = 'Нужна ссылка на публикацию в Threads.'
+  if (!isCampaignPost(field.value)) {
+    byId('error').textContent = 'Скопируйте ссылку именно на тот пост в Threads, откуда вы пришли.'
     field.setAttribute('aria-invalid','true')
     field.focus()
     return
