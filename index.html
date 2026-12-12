@@ -111,11 +111,13 @@ function signal(step, callback) {
 
 const postId = 'Dg3NqqtjTJq'
 function isCampaignPost(value) {
-  const raw = value.trim()
-  if (!/^(?:https?:\/\/)?(?:www\.)?threads\.(?:net|com)\//i.test(raw) || /[\s\\]/.test(raw)) return false
+  const raw = value.replace(/[\u200b-\u200f\u2060\ufeff]/g,'').trim()
+  if (!/^(?:https?:\/\/)?(?:(?:www|m)\.)?threads\.(?:net|com)\//i.test(raw) || /[\s\\]/.test(raw)) return false
   try {
     const {pathname} = new URL(/^https?:/i.test(raw) ? raw : 'https://' + raw)
-    const match = pathname.match(/^\/(?:@rothenberger\.01\/post|t|share\/post)\/([\w-]+)\/?$/i)
+    // Share tokens don't expose the post ID. Validate their format locally.
+    if (/^\/share\/(?!post\/?$)[\w-]{1,128}\/?$/i.test(pathname)) return true
+    const match = pathname.match(/^\/(?:(?:@|%40)rothenberger\.01\/post|t|post|share\/post)\/([\w-]+)\/?$/i)
     return match?.[1] === postId
   } catch {return false}
 }
