@@ -32,7 +32,14 @@ input,.primary{display:flex;align-items:center;justify-content:center;gap:12px;w
 #result h1{font-size:clamp(29px,8.6vw,43px);margin-bottom:15px;line-height:1.045}
 #joke{font-size:clamp(17px,4.65vw,21px);line-height:1.32;letter-spacing:-.02em;text-wrap:balance;overflow-wrap:anywhere;white-space:pre-line}
 #profile{margin-top:27px}
+#return-to-post{display:none}
 #after{font-size:15px;line-height:1.4;color:#584d41;margin:22px auto 0;text-wrap:balance}
+@media (max-width:600px), (hover:none) and (pointer:coarse){
+  #profile{display:none}
+  #return-to-post{display:block;margin:25px auto 0;font-size:clamp(17px,4.7vw,21px);font-weight:bold;line-height:1.4;letter-spacing:-.025em;text-wrap:balance}
+  #return-to-post strong{white-space:nowrap;background:linear-gradient(transparent 68%,#ffab83 68% 96%,transparent 96%)}
+  #return-to-post::before{content:"";display:block;width:36px;border-top:3px solid #ff602f;margin:0 auto 19px}
+}
 @media(prefers-reduced-motion:no-preference){
 .done svg{animation:jump .45s ease-out}
 .waiting .pupils{animation:look var(--duration) linear forwards}
@@ -72,6 +79,7 @@ input,.primary{display:flex;align-items:center;justify-content:center;gap:12px;w
 <section id="result" hidden>
   <h1 id="headline" tabindex="-1">Я просто хотел попросить вас подписаться.</h1>
   <p id="joke">Но я разработчик, поэтому сделал для этого целый сайт.</p>
+  <p id="return-to-post">Закройте это окно крестиком и подпишитесь на <strong>@rothenberger.01</strong> прямо в посте.</p>
   <a class="primary" id="profile" href="https://www.threads.com/@rothenberger.01" rel="noreferrer">Подписаться на Сашу <span aria-hidden="true">↗</span></a>
   <p id="after">Кстати, я делаю и полезные сайты тоже.</p>
 </section>
