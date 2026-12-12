@@ -4,26 +4,43 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#fff9ea">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://mc.yandex.ru; connect-src https://mc.yandex.ru https://mc.yandex.com; img-src https://mc.yandex.ru https://mc.yandex.com; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
 <title>Откуда вы пришли?</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#fff9ea;color:#181615;font:18px Arial,sans-serif;display:grid;place-items:center;min-height:100vh;min-height:100svh;padding:32px 20px}
 main{width:min(100%,440px);min-width:0;text-align:center}
 svg{width:160px;overflow:visible;display:block;margin:0 auto 26px}
-h1{font-size:clamp(32px,8.6vw,46px);letter-spacing:-.055em;line-height:1.02;margin:0 0 32px;outline:none}
-input,button,a{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:0 18px;height:60px;border:2px solid;border-radius:16px;font:inherit;color:inherit;background:white;text-decoration:none}
-button,a{cursor:pointer;background:#ff602f;font-weight:bold;box-shadow:0 4px #181615;margin-top:14px}
-button:active,a:active{transform:translateY(3px);box-shadow:0 1px}
+h1{font-size:clamp(32px,8.6vw,46px);letter-spacing:-.055em;line-height:1.02;margin:0 0 32px;outline:none;text-wrap:balance;overflow-wrap:anywhere}
+p{margin:0}
+input,button,a{font:inherit;color:inherit}
+button,a{cursor:pointer;text-decoration:none}
+button{background:transparent;border:none;padding:0}
+input,.primary{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:0 18px;min-height:60px;border:2px solid #181615;border-radius:16px;background:white}
+.primary{background:#ff602f;font-weight:bold;box-shadow:0 4px #181615;margin-top:14px;line-height:1.2;padding-block:12px;overflow-wrap:anywhere}
+.primary span[aria-hidden]{font-size:25px;font-weight:400;flex:none}
+.primary:active{transform:translateY(3px);box-shadow:0 1px}
 :focus-visible:not(h1){outline:3px solid #3564ed;outline-offset:3px}
-p{font-size:16px;color:#a42700;margin:14px 0;text-align:left}
-p:empty,[hidden],.happy,.done .normal{display:none}
-.done .happy{display:block}
-span{font-size:25px;font-weight:400}
+.error{font-size:16px;line-height:1.35;color:#a42700;margin:12px 0;text-align:left}
+.error:empty,[hidden]{display:none!important}
+.happy,.thinking,.done .normal,.waiting .normal{display:none}
+.done .happy,.waiting .thinking{display:block}
+#waiting{max-width:275px;margin:0 auto;height:18px;overflow:hidden;border:2px solid;border-radius:15px;background:#fff}
+#bar{background:#ff602f;height:100%;transform-origin:left;transform:scaleX(0)}
+.waiting #bar{animation:fill var(--duration) linear forwards}
+@keyframes fill{0%{transform:scaleX(0)}35%{transform:scaleX(.57)}69%{transform:scaleX(.74)}89%{transform:scaleX(.96)}100%{transform:scaleX(1)}}
+#result h1{font-size:clamp(29px,8.6vw,43px);margin-bottom:15px;line-height:1.045}
+#joke{font-size:clamp(17px,4.65vw,21px);line-height:1.32;letter-spacing:-.02em;text-wrap:balance;overflow-wrap:anywhere;white-space:pre-line}
+#profile{margin-top:27px}
+#after{font-size:15px;line-height:1.4;color:#584d41;margin:22px auto 0;text-wrap:balance}
 @media(prefers-reduced-motion:no-preference){
 .done svg{animation:jump .45s ease-out}
+.waiting .pupils{animation:look var(--duration) linear forwards}
+@keyframes look{0%{transform:translateX(-6px)}35%{transform:translateX(1px)}69%{transform:translateX(3px)}100%{transform:translateX(6px)}}
 @keyframes jump{50%{transform:translateY(-20px) rotate(10deg)}}
+@media(hover:hover){.primary:hover{background:#ff7144}.done:has(#profile:hover) svg{rotate:5deg;transition:rotate .2s ease-out}}
 }
+@media(max-height:620px){body{padding-block:22px}svg{width:112px;margin-bottom:16px}#result h1{font-size:31px}#profile{margin-top:20px}}
 </style>
 <main>
 <svg viewBox="0 0 180 132" fill="none" stroke="#181615" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" aria-hidden="true">
@@ -35,47 +52,120 @@ span{font-size:25px;font-weight:400}
 <path stroke-width="10" d="M77 64v7m31-7v7"/>
 <path d="M84 92q8-4 16 0M8 43l-6-4m14-6L9 22m166 28-8 4"/>
 </g>
+<g class="thinking">
+<ellipse cx="73" cy="60" rx="15" ry="21" fill="white"/><ellipse cx="104" cy="60" rx="15" ry="21" fill="white"/>
+<path class="pupils" stroke-width="10" d="M73 63v7m31-7v7"/>
+<ellipse cx="87" cy="94" rx="5" ry="6" fill="white"/>
+</g>
 <g class="happy">
 <path d="M57 64q12-26 24 0m16 0q12-26 24 0"/>
 <path fill="white" d="M68 78h44q-21 47-44 0Z"/>
 <path d="M12 24v22M2 35h20m132-17v22m-10-11h20"/>
 </g></g></svg>
-<form novalidate>
-<h1><label for="url">Вставьте ссылку<br>на пост, откуда<br>вы пришли</label></h1>
-<input type="url" id="url" placeholder="https://www.threads.com/…" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="error" required>
-<p id="error" role="alert"></p>
-<button>Продолжить <span aria-hidden="true">→</span></button>
-</form>
-<section hidden>
-<h1 tabindex="-1">А теперь<br>подпишитесь<br>на меня</h1>
-<a href="https://www.threads.com/@rothenberger.01">Открыть профиль в Threads <span aria-hidden="true">↗</span></a>
+<section id="entry">
+  <h1 tabindex="-1"><label for="url">Вставьте ссылку<br>на пост, откуда<br>вы пришли</label></h1>
+  <input type="url" id="url" class="ym-disable-keys" placeholder="https://www.threads.com/…" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="error" required>
+  <p id="error" class="error" role="alert"></p>
+  <button id="continue" type="button" class="primary">Продолжить <span aria-hidden="true">→</span></button>
+</section>
+<div id="waiting" role="progressbar" aria-label="Загрузка" hidden><div id="bar"></div></div>
+<section id="result" hidden>
+  <h1 id="headline" tabindex="-1">Я просто хотел попросить вас подписаться.</h1>
+  <p id="joke">Но я разработчик, поэтому сделал для этого целый сайт.</p>
+  <a class="primary" id="profile" href="https://www.threads.com/@rothenberger.01" rel="noreferrer">Подписаться на Сашу <span aria-hidden="true">↗</span></a>
+  <p id="after">Кстати, я делаю и полезные сайты тоже.</p>
 </section>
 </main>
 <script>
-const form=document.querySelector('form'), field=document.querySelector('input')
-const error=document.querySelector('#error'), result=document.querySelector('section')
-function isPost(value){
-  const raw=value.trim()
-  if(!/^(?:https?:\/\/)?(?:www\.)?threads\.(?:net|com)\//i.test(raw)||/[\s\\]/.test(raw))return false
-  try{
-    const url=new URL(/^https?:/i.test(raw)?raw:'https://'+raw)
-    return /^\/(?:@[a-zA-Z0-9_.]{1,30}\/post|t|share\/post)\/[\w-]+\/?$/.test(url.pathname)
-  }catch{return false}
+'use strict'
+const byId = id => document.getElementById(id)
+const main = document.querySelector('main')
+const entry = byId('entry'), field = byId('url')
+const counterId = 115048329
+const live = location.origin === 'https://link.rothenberger-lm.ru'
+
+// Never send a pasted post or page query string to the counter.
+if (live) {
+  if (location.search || location.hash) history.replaceState(null, '', location.pathname)
+  window.ym = function () { (window.ym.a ||= []).push(arguments) }
+  window.ym.l = Date.now()
+  const tag = document.createElement('script')
+  tag.async = true
+  tag.src = 'https://mc.yandex.ru/metrika/tag.js?id=' + counterId
+  document.head.append(tag)
+  window.ym(counterId, 'init', {
+    webvisor:false, clickmap:false, trackLinks:false, accurateTrackBounce:false,
+    disableYtm:true, trackHash:false
+  })
 }
-field.oninput=()=>{error.textContent='';field.removeAttribute('aria-invalid')}
-form.onsubmit=event=>{
-  event.preventDefault()
-  if(!isPost(field.value)){
+
+function signal(step, callback) {
+  window.dispatchEvent(new CustomEvent('play-step', {detail:{step}}))
+  if (!live || typeof window.ym !== 'function') return
+  try {
+    window.ym(counterId, 'reachGoal', step, {}, callback)
+  } catch {
+    // Analytics must never prevent the reveal or the link to Threads.
+  }
+}
+
+const isUser = s => /^[a-z0-9_](?:[a-z0-9._]{0,28}[a-z0-9_])?$/i.test(s) && !s.includes('..')
+function isThreadsPost(value) {
+  const raw = value.trim()
+  if (!/^(?:https?:\/\/)?(?:www\.)?threads\.(?:net|com)\//i.test(raw) || /[\s\\]/.test(raw)) return false
+  try {
+    const {pathname} = new URL(/^https?:/i.test(raw) ? raw : 'https://' + raw)
+    const match = pathname.match(/^\/(?:@([\w.]+)\/post|t|share\/post)\/[\w-]{1,80}\/?$/)
+    return !!match && (!match[1] || isUser(match[1]))
+  } catch {return false}
+}
+function show(id, state) {
+  for (const view of ['entry','result','waiting']) byId(view).hidden = view !== id
+  main.className = state
+  if (id === 'result') byId('headline').focus()
+  window.scrollTo(0,0)
+}
+field.oninput = () => {byId('error').textContent = '';field.removeAttribute('aria-invalid')}
+field.onkeydown = event => {
+  if (event.key === 'Enter' && !event.isComposing) byId('continue').click()
+}
+byId('continue').onclick = () => {
+  if (entry.hidden) return
+  if (!isThreadsPost(field.value)) {
+    byId('error').textContent = 'Нужна ссылка на публикацию в Threads.'
     field.setAttribute('aria-invalid','true')
-    error.textContent='Нужна ссылка на публикацию в Threads.'
     field.focus()
     return
   }
-  form.reset()
-  form.hidden=true
-  result.hidden=false
-  document.querySelector('main').classList.add('done')
-  result.querySelector('h1').focus()
+  field.value = ''
+  field.blur()
+  const ms = matchMedia('(prefers-reduced-motion: reduce)').matches ? 280 : 1450
+  main.style.setProperty('--duration',ms+'ms')
+  show('waiting','waiting')
+  setTimeout(() => {
+    show('result','done')
+    signal('reveal')
+  },ms)
+  signal('post_accepted')
 }
+
+byId('profile').onclick = event => {
+  if (!live || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+    signal('profile_click')
+    return
+  }
+  event.preventDefault()
+  const target = event.currentTarget.href
+  let navigated = false
+  function follow() {
+    if (navigated) return
+    navigated = true
+    location.assign(target)
+  }
+  setTimeout(follow, 350)
+  signal('profile_click', follow)
+}
+// The production counter records the initial page view automatically.
+window.dispatchEvent(new CustomEvent('play-step', {detail:{step:'visit'}}))
 </script>
 </html>
