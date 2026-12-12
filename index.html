@@ -84,19 +84,33 @@ const entry = byId('entry'), field = byId('url')
 const counterId = 115048329
 const live = location.origin === 'https://link.rothenberger-lm.ru'
 
+// GitHub Pages can reuse the HTML for ten minutes, including its link validator.
+// Check after loading, when Navigation Timing has final transfer sizes.
+function refreshCachedEntry() {
+  const nav = performance.getEntriesByType?.('navigation')?.[0]
+  if (!nav || nav.transferSize !== 0 || !nav.decodedBodySize ||
+      nav.type === 'back_forward' || location.search.startsWith('?fresh=') ||
+      !navigator.onLine || entry.hidden || field.value || document.activeElement === field) return false
+  location.replace('/?fresh=' + Date.now())
+  return true
+}
+
 // Never send a pasted post or page query string to the counter.
 if (live) {
-  if (location.search || location.hash) history.replaceState(null, '', location.pathname)
   window.ym = function () { (window.ym.a ||= []).push(arguments) }
   window.ym.l = Date.now()
-  const tag = document.createElement('script')
-  tag.async = true
-  tag.src = 'https://mc.yandex.ru/metrika/tag.js?id=' + counterId
-  document.head.append(tag)
   window.ym(counterId, 'init', {
     webvisor:false, clickmap:false, trackLinks:false, accurateTrackBounce:false,
     disableYtm:true, trackHash:false
   })
+  window.addEventListener('load', () => {
+    if (refreshCachedEntry()) return
+    if (location.search || location.hash) history.replaceState(null, '', location.pathname)
+    const tag = document.createElement('script')
+    tag.async = true
+    tag.src = 'https://mc.yandex.ru/metrika/tag.js?id=' + counterId
+    document.head.append(tag)
+  }, {once:true})
 }
 
 function signal(step, callback) {
